@@ -6,7 +6,7 @@ app = FastAPI()
 
 @app.get("/")
 async def root():
-    return {"message": "Cooking Assistant API is running"}
+    return {"message": "CAT API is running"}
 
 
 @app.get("/health")
