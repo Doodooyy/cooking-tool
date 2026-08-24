@@ -1,3 +1,4 @@
+from app.database import users_collection
 from fastapi import FastAPI
 from app.database import client
 
@@ -23,3 +24,18 @@ async def health():
             "database": "disconnected",
             "detail": str(e)
         }
+
+@app.post("/test-user")
+async def create_test_user():
+
+    user = {
+        "name": "Test User",
+        "email": "test@example.com"
+    }
+
+    result = await users_collection.insert_one(user)
+
+    return {
+        "message": "User created",
+        "id": str(result.inserted_id)
+    }

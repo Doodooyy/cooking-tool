@@ -1,3 +1,4 @@
+import certifi
 import os
 from dotenv import load_dotenv
 from pymongo import AsyncMongoClient
@@ -7,7 +8,9 @@ load_dotenv()
 MONGODB_URI = os.getenv("MONGODB_URI")
 DATABASE_NAME = os.getenv("DATABASE_NAME")
 
-client = AsyncMongoClient(MONGODB_URI)
+
+client = AsyncMongoClient(MONGODB_URI, tlsCAFile=certifi.where())
+
 
 db = client[DATABASE_NAME]
 
