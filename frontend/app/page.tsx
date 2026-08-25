@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X, LogOut } from 'lucide-react';
 import Link from 'next/link';
+import { useSession, signOut } from 'next-auth/react';
 
 export default function Home() {
+  const { data: session, status } = useSession();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
@@ -83,10 +85,36 @@ export default function Home() {
 
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-6">
-            <Link href="/login" className="text-white/90 hover:text-white text-sm font-medium transition-colors">Log in</Link>
-            <Link href="/signup" className="liquid-glass rounded-full px-5 py-2 text-white text-sm font-medium hover:bg-white/10 transition-colors inline-block text-center">
-              Register
-            </Link>
+            {session ? (
+              <>
+                <div className="flex items-center gap-3">
+                  {session.user?.image && (
+                    <img
+                      src={session.user.image}
+                      alt={session.user.name || "User"}
+                      className="w-8 h-8 rounded-full border border-white/30"
+                    />
+                  )}
+                  <span className="text-white/90 text-sm font-medium">
+                    {session.user?.name}
+                  </span>
+                </div>
+                <button
+                  onClick={() => signOut()}
+                  className="liquid-glass rounded-full px-4 py-2 text-white/80 text-sm font-medium hover:bg-white/10 transition-colors flex items-center gap-2"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link href="/login" className="text-white/90 hover:text-white text-sm font-medium transition-colors">Log in</Link>
+                <Link href="/signup" className="liquid-glass rounded-full px-5 py-2 text-white text-sm font-medium hover:bg-white/10 transition-colors inline-block text-center">
+                  Register
+                </Link>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -122,10 +150,33 @@ export default function Home() {
             </div>
 
             <div className="mt-6 pt-6 border-t border-white/10 flex flex-col gap-4">
-              <Link href="/login" className="text-white text-center font-medium py-2">Log in</Link>
-              <Link href="/signup" className="bg-white text-gray-900 rounded-full py-3 font-medium text-center inline-block">
-                Register
-              </Link>
+              {session ? (
+                <>
+                  <div className="flex items-center gap-3 justify-center">
+                    {session.user?.image && (
+                      <img
+                        src={session.user.image}
+                        alt={session.user.name || "User"}
+                        className="w-8 h-8 rounded-full border border-white/30"
+                      />
+                    )}
+                    <span className="text-white font-medium">{session.user?.name}</span>
+                  </div>
+                  <button
+                    onClick={() => signOut()}
+                    className="bg-white/10 text-white rounded-full py-3 font-medium text-center"
+                  >
+                    Sign out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link href="/login" className="text-white text-center font-medium py-2">Log in</Link>
+                  <Link href="/signup" className="bg-white text-gray-900 rounded-full py-3 font-medium text-center inline-block">
+                    Register
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -141,13 +192,16 @@ export default function Home() {
               <span className="text-white/30">Personalized Recipes.</span>
             </h2>
             <p className="text-white/80 text-sm sm:text-base md:text-lg leading-relaxed max-w-md mx-auto mt-6 sm:mt-8">
-              Manage your pantry, find cheap meals, and let AI figure out what the hell you’re cooking tonight.
+              Manage your pantry, find cheap meals, and let AI figure out what the hell you're cooking tonight.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-6 sm:mt-8">
-              <button className="px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-gray-900 text-sm font-semibold rounded-full hover:bg-white/90 transition-colors">
+              <Link
+                href={session ? "/" : "/login"}
+                className="px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-gray-900 text-sm font-semibold rounded-full hover:bg-white/90 transition-colors"
+              >
                 Start cooking
-              </button>
+              </Link>
               <button className="px-5 sm:px-6 py-2.5 sm:py-3 liquid-glass rounded-full text-white text-sm font-semibold hover:bg-white/10 transition-colors">
                 See it live
               </button>
