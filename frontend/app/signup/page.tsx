@@ -27,7 +27,7 @@ export default function SignupPage() {
   };
 
   const handleGoogleSignup = () => {
-    signIn("google");
+    signIn("google", { redirectTo: "/dashboard" });
   };
 
   return (
