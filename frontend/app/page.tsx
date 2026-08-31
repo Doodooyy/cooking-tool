@@ -197,14 +197,14 @@ export default function Home() {
 
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-6 sm:mt-8">
               <Link
-                href={session ? "/" : "/login"}
+                href={session ? "/dashboard" : "/login"}
                 className="px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-gray-900 text-sm font-semibold rounded-full hover:bg-white/90 transition-colors"
               >
                 Start cooking
               </Link>
-              <button className="px-5 sm:px-6 py-2.5 sm:py-3 liquid-glass rounded-full text-white text-sm font-semibold hover:bg-white/10 transition-colors">
+              <Link href={session ? "/dashboard" : "/login"} className="px-5 sm:px-6 py-2.5 sm:py-3 liquid-glass rounded-full text-white text-sm font-semibold hover:bg-white/10 transition-colors">
                 See it live
-              </button>
+              </Link>
             </div>
           </div>
         </div>
