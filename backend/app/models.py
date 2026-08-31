@@ -8,6 +8,7 @@ class UserCreate(BaseModel):
     email: EmailStr
     image: Optional[str] = None
     provider: str = "google"
+    provider_account_id: str
 
 
 class UserResponse(BaseModel):
@@ -16,4 +17,5 @@ class UserResponse(BaseModel):
     email: str
     image: Optional[str] = None
     provider: str
+    provider_account_id: str
     created_at: str

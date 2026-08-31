@@ -1,5 +1,6 @@
-from fastapi import APIRouter, HTTPException
 from datetime import datetime, timezone
+
+from fastapi import APIRouter, HTTPException
 
 from app.database import users_collection
 from app.models import UserCreate, UserResponse
@@ -12,8 +13,11 @@ router = APIRouter(
 
 @router.post("", response_model=UserResponse)
 async def upsert_user(user: UserCreate):
+    # Identify the application user using the OAuth provider
+    # and the provider's stable account identifier.
     existing = await users_collection.find_one({
-        "email": user.email
+        "provider": user.provider,
+        "provider_account_id": user.provider_account_id
     })
 
     if existing:
@@ -22,7 +26,8 @@ async def upsert_user(user: UserCreate):
             name=existing.get("name", ""),
             email=existing["email"],
             image=existing.get("image"),
-            provider=existing.get("provider", "google"),
+            provider=existing.get("provider", user.provider),
+            provider_account_id=existing["provider_account_id"],
             created_at=existing.get("created_at", "")
         )
 
@@ -31,6 +36,7 @@ async def upsert_user(user: UserCreate):
         "email": user.email,
         "image": user.image,
         "provider": user.provider,
+        "provider_account_id": user.provider_account_id,
         "created_at": datetime.now(timezone.utc).isoformat()
     }
 
@@ -42,14 +48,16 @@ async def upsert_user(user: UserCreate):
         email=user_doc["email"],
         image=user_doc["image"],
         provider=user_doc["provider"],
+        provider_account_id=user_doc["provider_account_id"],
         created_at=user_doc["created_at"]
     )
 
 
-@router.get("/{email}", response_model=UserResponse)
-async def get_user(email: str):
+@router.get("/{provider}/{provider_account_id}", response_model=UserResponse)
+async def get_user(provider: str, provider_account_id: str):
     user = await users_collection.find_one({
-        "email": email
+        "provider": provider,
+        "provider_account_id": provider_account_id
     })
 
     if not user:
@@ -63,6 +71,7 @@ async def get_user(email: str):
         name=user.get("name", ""),
         email=user["email"],
         image=user.get("image"),
-        provider=user.get("provider", "google"),
+        provider=user.get("provider", provider),
+        provider_account_id=user["provider_account_id"],
         created_at=user.get("created_at", "")
     )
