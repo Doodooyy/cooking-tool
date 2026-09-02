@@ -1,1 +1,2 @@
 {"timestamp":"00:00:00.849","source":"Server","level":"LOG","message":""}
+{"timestamp":"05:02:50.107","source":"Server","level":"LOG","message":"  Reload env: .env.local"}
