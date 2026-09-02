@@ -1,6 +1,8 @@
+import os
+import secrets
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Header, HTTPException
 
 from app.database import users_collection
 from app.models import UserCreate, UserResponse
@@ -11,15 +13,41 @@ router = APIRouter(
 )
 
 
-@router.post("", response_model=UserResponse)
-async def upsert_user(user: UserCreate):
-    # Identify the application user using the OAuth provider
-    # and the provider's stable account identifier.
+@router.post("/sync", response_model=UserResponse)
+async def sync_user(
+    user: UserCreate,
+    x_internal_secret: str | None = Header(default=None),
+):
+    # Make sure the backend itself is configured correctly.
+    expected_secret = os.getenv("INTERNAL_API_SECRET")
+
+    if not expected_secret:
+        raise HTTPException(
+            status_code=500,
+            detail="INTERNAL_API_SECRET is not configured"
+        )
+
+    # Only allow requests originating from our trusted Next.js server.
+    if (
+        not x_internal_secret
+        or not secrets.compare_digest(
+            x_internal_secret,
+            expected_secret
+        )
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Unauthorized"
+        )
+
+    # Identify the application user using:
+    # provider + provider_account_id
     existing = await users_collection.find_one({
         "provider": user.provider,
         "provider_account_id": user.provider_account_id
     })
 
+    # Existing user → return them.
     if existing:
         return UserResponse(
             id=str(existing["_id"]),
@@ -31,6 +59,7 @@ async def upsert_user(user: UserCreate):
             created_at=existing.get("created_at", "")
         )
 
+    # New user → create them.
     user_doc = {
         "name": user.name,
         "email": user.email,
@@ -53,8 +82,14 @@ async def upsert_user(user: UserCreate):
     )
 
 
-@router.get("/{provider}/{provider_account_id}", response_model=UserResponse)
-async def get_user(provider: str, provider_account_id: str):
+@router.get(
+    "/{provider}/{provider_account_id}",
+    response_model=UserResponse
+)
+async def get_user(
+    provider: str,
+    provider_account_id: str
+):
     user = await users_collection.find_one({
         "provider": provider,
         "provider_account_id": provider_account_id

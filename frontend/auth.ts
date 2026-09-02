@@ -28,12 +28,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 }
 
                 const response = await fetch(
-                    "http://localhost:8000/api/users",
+                    "http://localhost:8000/api/users/sync",
                     {
                         method: "POST",
 
                         headers: {
                             "Content-Type": "application/json",
+                            "X-Internal-Secret": process.env.BACKEND_API_SECRET!,
                         },
 
                         body: JSON.stringify({

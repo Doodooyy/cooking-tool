@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 from datetime import datetime
 
@@ -19,3 +19,41 @@ class UserResponse(BaseModel):
     provider: str
     provider_account_id: str
     created_at: str
+
+class PreferencesUpsert(BaseModel):
+    provider: str
+    provider_account_id: str
+
+    diet: str
+    allergies: list[str] = Field(default_factory=list)
+    cuisines: list[str] = Field(default_factory=list)
+
+    spice_level: int = Field(ge=1, le=5)
+    skill_level: str
+
+    max_cooking_time: int = Field(gt=0)
+    budget_per_meal: float = Field(ge=0)
+
+    equipment: list[str] = Field(default_factory=list)
+    disliked_ingredients: list[str] = Field(default_factory=list)
+
+
+class PreferencesResponse(BaseModel):
+    id: str
+    user_id: str
+
+    diet: str
+    allergies: list[str]
+    cuisines: list[str]
+
+    spice_level: int
+    skill_level: str
+
+    max_cooking_time: int
+    budget_per_meal: float
+
+    equipment: list[str]
+    disliked_ingredients: list[str]
+
+    created_at: str
+    updated_at: str
