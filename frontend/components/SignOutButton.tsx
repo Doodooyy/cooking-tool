@@ -2,7 +2,7 @@
 
 import { signOut } from "next-auth/react";
 
-export default function SignOutButton() {
+export default function SignOutButton({ children, className }: { children?: React.ReactNode, className?: string }) {
   return (
     <button
       onClick={() =>
@@ -10,9 +10,9 @@ export default function SignOutButton() {
           redirectTo: "/"
         })
       }
-      className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 transition hover:bg-white/90"
+      className={className || "rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 transition hover:bg-white/90"}
     >
-      Sign out
+      {children || "Sign out"}
     </button>
   );
 }

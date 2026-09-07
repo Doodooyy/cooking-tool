@@ -81,9 +81,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         async session({ session, token }) {
             if (session.user) {
-                session.user.provider = token.provider;
-                session.user.providerAccountId =
-                    token.providerAccountId;
+                session.user.provider = token.provider as string | undefined;
+                session.user.providerAccountId = token.providerAccountId as string | undefined;
             }
 
             return session;
