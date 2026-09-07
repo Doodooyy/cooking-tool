@@ -4,7 +4,7 @@ import SignOutButton from "@/components/SignOutButton";
 
 export default async function Dashboard() {
     const session = await auth();
-
+    console.log(session);
     if (!session?.user) {
         redirect("/login");
     }

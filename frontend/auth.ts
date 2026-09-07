@@ -34,7 +34,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
                         headers: {
                             "Content-Type": "application/json",
-                            "X-Internal-Secret": process.env.BACKEND_API_SECRET!,
+                            "X-Internal-Secret":
+                                process.env.BACKEND_API_SECRET!,
                         },
 
                         body: JSON.stringify({
@@ -42,7 +43,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                             email: user.email ?? "",
                             image: user.image ?? "",
                             provider: account.provider,
-                            provider_account_id: account.providerAccountId,
+                            provider_account_id:
+                                account.providerAccountId,
                         }),
                     }
                 );
@@ -58,9 +60,33 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
                 return true;
             } catch (error) {
-                console.error("[auth] Backend error:", error);
+                console.error(
+                    "[auth] Backend error:",
+                    error
+                );
+
                 return false;
             }
+        },
+
+        async jwt({ token, account }) {
+            if (account) {
+                token.provider = account.provider;
+                token.providerAccountId =
+                    account.providerAccountId;
+            }
+
+            return token;
+        },
+
+        async session({ session, token }) {
+            if (session.user) {
+                session.user.provider = token.provider;
+                session.user.providerAccountId =
+                    token.providerAccountId;
+            }
+
+            return session;
         },
     },
 });

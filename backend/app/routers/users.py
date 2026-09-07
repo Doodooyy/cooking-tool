@@ -82,14 +82,38 @@ async def sync_user(
     )
 
 
-@router.get(
-    "/{provider}/{provider_account_id}",
-    response_model=UserResponse
-)
-async def get_user(
+@router.get("/me", response_model=UserResponse)
+async def get_current_user(
     provider: str,
-    provider_account_id: str
+    provider_account_id: str,
+    x_internal_secret: str | None = Header(default=None),
 ):
+    expected_secret = os.getenv("INTERNAL_API_SECRET")
+
+    if not expected_secret:
+        raise HTTPException(
+            status_code=500,
+            detail="INTERNAL_API_SECRET is not configured"
+        )
+
+    if (
+        not x_internal_secret
+        or not secrets.compare_digest(
+            x_internal_secret,
+            expected_secret
+        )
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Unauthorized"
+        )
+
+    if not provider or not provider_account_id:
+        raise HTTPException(
+            status_code=400,
+            detail="Missing provider or provider_account_id"
+        )
+
     user = await users_collection.find_one({
         "provider": provider,
         "provider_account_id": provider_account_id
