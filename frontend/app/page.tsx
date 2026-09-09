@@ -191,7 +191,7 @@ export default function Home() {
             <h2 className="text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl leading-[1.05] tracking-[-0.02em]"><span className="text-white/30"></span>
               <span className="text-white/30">Personalized Recipes.</span>
             </h2>
-            <p className="text-white/80 text-sm sm:text-base md:text-lg leading-relaxed max-w-md mx-auto mt-6 sm:mt-8">
+            <p className="text-white/80 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto mt-6 sm:mt-8">
               Manage your pantry, find cheap meals, and let AI figure out what the hell you're cooking tonight.
             </p>
 

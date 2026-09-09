@@ -10,6 +10,18 @@ export default async function Dashboard() {
         redirect("/login");
     }
 
+    const backendUrl = process.env.BACKEND_URL || "http://127.0.0.1:8000";
+    const apiSecret = process.env.BACKEND_API_SECRET || process.env.INTERNAL_API_SECRET || "";
+    const res = await fetch(`${backendUrl}/api/preferences?provider=${session.user.provider}&provider_account_id=${session.user.providerAccountId}`, {
+        headers: {
+            "x-internal-secret": apiSecret
+        }
+    });
+
+    if (res.status === 404) {
+        redirect("/onboarding");
+    }
+
     return (
         <div className="antialiased flex h-screen overflow-hidden bg-surface text-on-surface w-full">
             

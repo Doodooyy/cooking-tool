@@ -1,11 +1,12 @@
-{"timestamp":"00:00:01.487","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:05.080","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:08.994","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"00:00:14.633","source":"Server","level":"LOG","message":"✓ Compiled in 189ms"}
-{"timestamp":"00:00:15.723","source":"Browser","level":"ERROR","message":"./app/dashboard/page.tsx:18:371\nError: Expression expected\n  16 | ...\n  17 | ...\n> 18 | ...1.8 1.8a3 3 0 0 0 4.2 0L22 8\" /></path><path d=\"M15 15 3.3 3.3a4.2 4.2 0 0 0 0 ...\n     |                                           ^\n  19 | ...\n  20 | ...\n  21 | ...\n\nParsing ecmascript source code failed "}
-{"timestamp":"00:00:15.724","source":"Server","level":"ERROR","message":"[browser] \"./app/dashboard/page.tsx:18:371\\nError: Expression expected\\n  16 | ...\\n  17 | ...\\n> 18 | ...1.8 1.8a3 3 0 0 0 4.2 0L22 8\\\" /></path><path d=\\\"M15 15 3.3 3.3a4.2 4.2 0 0 0 0 ...\\n     |                                           ^\\n  19 | ...\\n  20 | ...\\n  21 | ...\\n\\nParsing ecmascript source code failed\" \"\""}
-{"timestamp":"00:00:17.723","source":"Browser","level":"ERROR","message":"./app/dashboard/page.tsx:18:371\nError: Expression expected\n  16 | ...\n  17 | ...\n> 18 | ...1.8 1.8a3 3 0 0 0 4.2 0L22 8\" /></path><path d=\"M15 15 3.3 3.3a4.2 4.2 0 0 0 0 ...\n     |                                           ^\n  19 | ...\n  20 | ...\n  21 | ...\n\nParsing ecmascript source code failed "}
-{"timestamp":"00:00:17.724","source":"Server","level":"ERROR","message":"[browser] \"./app/dashboard/page.tsx:18:371\\nError: Expression expected\\n  16 | ...\\n  17 | ...\\n> 18 | ...1.8 1.8a3 3 0 0 0 4.2 0L22 8\\\" /></path><path d=\\\"M15 15 3.3 3.3a4.2 4.2 0 0 0 0 ...\\n     |                                           ^\\n  19 | ...\\n  20 | ...\\n  21 | ...\\n\\nParsing ecmascript source code failed\" \"\""}
-{"timestamp":"00:00:59.044","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"00:01:48.157","source":"Server","level":"LOG","message":"✓ Compiled in 303ms"}
-{"timestamp":"00:04:41.349","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:00:00.679","source":"Server","level":"WARN","message":"⚠ Turbopack's filesystem cache has been deleted because we previously detected an internal error in Turbopack. Builds or page loads may be slower as a result."}
+{"timestamp":"00:00:00.839","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:09.970","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:02:21.124","source":"Server","level":"LOG","message":"✓ Compiled in 185ms"}
+{"timestamp":"00:02:32.413","source":"Server","level":"LOG","message":"✓ Compiled in 35ms"}
+{"timestamp":"00:02:38.407","source":"Server","level":"LOG","message":"✓ Compiled in 80ms"}
+{"timestamp":"00:23:16.298","source":"Server","level":"LOG","message":"✓ Compiled in 146ms"}
+{"timestamp":"00:30:56.267","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:30:58.052","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:30:58.830","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:31:28.479","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:31:28.505","source":"Server","level":"LOG","message":"{}"}

@@ -8,6 +8,65 @@ from datetime import datetime, timezone
 
 router = APIRouter(prefix="/api/preferences", tags=["preferences"])
 
+@router.get("", response_model=PreferencesResponse)
+async def get_preference(
+    provider: str,
+    provider_account_id: str,
+    x_internal_secret: str | None = Header(default=None),
+):
+    expected_secret = os.getenv("INTERNAL_API_SECRET")
+    if not expected_secret:
+        raise HTTPException(
+            status_code=500,
+            detail="INTERNAL_API_SECRET is not configured"
+        )
+    if (
+        not x_internal_secret
+        or not secrets.compare_digest(
+            x_internal_secret,
+            expected_secret
+        )
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Unauthorized"
+        )
+    user = await users_collection.find_one({
+        "provider": provider,
+        "provider_account_id": provider_account_id,
+    })
+    if not user:
+        raise HTTPException(
+            status_code=404,
+            detail="User not found"
+        )
+    user_id = str(user["_id"])
+
+    existing = await preferences_collection.find_one({
+        "user_id": user_id
+    })
+    if not existing:
+        raise HTTPException(
+            status_code=404,
+            detail="Preferences not found"
+        )
+
+    return PreferencesResponse(
+        id=str(existing["_id"]),
+        user_id=user_id,
+        diet=existing["diet"],
+        allergies=existing.get("allergies", []),
+        cuisines=existing.get("cuisines", []),
+        spice_level=existing["spice_level"],
+        skill_level=existing["skill_level"],
+        max_cooking_time=existing["max_cooking_time"],
+        budget_per_meal=existing["budget_per_meal"],
+        equipment=existing.get("equipment", []),
+        disliked_ingredients=existing.get("disliked_ingredients", []),
+        created_at=existing["created_at"],
+        updated_at=existing["updated_at"],
+    )
+
 @router.put("", response_model=PreferencesResponse)
 async def upsert_preference(
     preferences: PreferencesUpsert,
