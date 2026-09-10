@@ -10,3 +10,20 @@
 {"timestamp":"00:30:58.830","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
 {"timestamp":"00:31:28.479","source":"Server","level":"LOG","message":"{}"}
 {"timestamp":"00:31:28.505","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"16:23:07.073","source":"Server","level":"LOG","message":"✓ Compiled in 959ms"}
+{"timestamp":"16:23:07.446","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"16:23:34.162","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"16:24:43.490","source":"Server","level":"LOG","message":"✓ Compiled in 236ms"}
+{"timestamp":"16:25:19.794","source":"Server","level":"LOG","message":"✓ Compiled in 65ms"}
+{"timestamp":"16:25:24.473","source":"Server","level":"LOG","message":"✓ Compiled in 175ms"}
+{"timestamp":"16:25:27.462","source":"Server","level":"LOG","message":"✓ Compiled in 42ms"}
+{"timestamp":"16:26:04.647","source":"Server","level":"LOG","message":"✓ Compiled in 72ms"}
+{"timestamp":"16:27:59.694","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"16:27:59.729","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"17:07:45.688","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"17:07:55.820","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"17:07:56.526","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"17:07:57.116","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"17:08:00.806","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"17:08:35.424","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"17:08:35.446","source":"Server","level":"LOG","message":"{}"}
