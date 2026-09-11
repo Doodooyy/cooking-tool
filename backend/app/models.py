@@ -57,3 +57,28 @@ class PreferencesResponse(BaseModel):
 
     created_at: str
     updated_at: str
+
+
+class PantryCreate(BaseModel):
+    name: str
+    quantity: float
+    unit: str
+    expires_at: Optional[str] = None
+
+
+class PantryUpdate(BaseModel):
+    name: Optional[str] = None
+    quantity: Optional[float] = None
+    unit: Optional[str] = None
+    expires_at: Optional[str] = None
+
+
+class PantryResponse(BaseModel):
+    id: str
+    user_id: str
+    name: str
+    quantity: float
+    unit: str
+    expires_at: Optional[str] = None
+    created_at: str
+    updated_at: str

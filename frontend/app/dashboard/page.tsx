@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import SignOutButton from "@/components/SignOutButton";
+import PantrySection from "@/components/PantrySection";
 import { Bell, Bot, Camera, ChefHat, CircleHelp, LayoutDashboard, LogOut, MoreVertical, Plus, Refrigerator, Send, Settings, ShoppingCart, Timer, Utensils, UtensilsCrossed } from "lucide-react";
 
 export default async function Dashboard() {
@@ -20,6 +21,18 @@ export default async function Dashboard() {
 
     if (res.status === 404) {
         redirect("/onboarding");
+    }
+
+    const pantryRes = await fetch(`${backendUrl}/api/pantry?provider=${session.user.provider}&provider_account_id=${session.user.providerAccountId}`, {
+        headers: {
+            "x-internal-secret": apiSecret
+        },
+        cache: "no-store"
+    });
+    
+    let pantryItems = [];
+    if (pantryRes.ok) {
+        pantryItems = await pantryRes.json();
     }
 
     return (
@@ -99,76 +112,7 @@ export default async function Dashboard() {
 </header>
 <div className="grid grid-cols-1 xl:grid-cols-12 gap-gutter flex-1 min-h-0">
 {/*  Left Column: Pantry Vertical List (Occupies 4 cols on XL)  */}
-<div className="xl:col-span-4 flex flex-col gap-sm overflow-hidden h-[500px] xl:h-auto">
-<div className="flex justify-between items-center mb-2">
-<div>
-<h3 className="font-headline-lg text-headline-lg text-on-surface">Your Pantry</h3>
-<p className="font-body-md text-body-md text-on-surface-variant mt-1">42 items tracked</p>
-</div>
-<button aria-label="Scan groceries" title="Scan groceries" className="bg-surface-container-highest text-on-surface border border-outline-variant p-2 flex items-center justify-center hover:bg-surface-container-high transition-colors btn-press h-10 w-10 rounded-lg shrink-0"><Camera className="w-5 h-5 text-primary" /></button>
-</div>
-<div className="bg-surface-container-lowest shadow-ambient border border-outline-variant/30 flex-1 overflow-y-auto p-2 rounded-xl">
-<div className="flex flex-col gap-1">
-{/*  Pantry Item 1  */}
-<div className="flex items-center justify-between p-sm border-b border-outline-variant/30 last:border-0 hover:bg-surface-container-high transition-colors cursor-pointer rounded-xl">
-<div className="flex items-center gap-sm">
-<div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
-<span className="text-xl">🥑</span>
-</div>
-<div>
-<p className="font-label-md text-label-md text-on-surface">Avocados</p>
-<p className="font-caption text-caption text-on-surface-variant">3 ripe</p>
-</div>
-</div>
-<span className="px-2 py-1 bg-secondary/10 text-secondary rounded-full font-caption text-[10px] font-semibold uppercase tracking-wider">Fresh</span>
-</div>
-{/*  Pantry Item 2  */}
-<div className="flex items-center justify-between p-sm border-b border-outline-variant/30 last:border-0 hover:bg-surface-container-high transition-colors cursor-pointer rounded-xl">
-<div className="flex items-center gap-sm">
-<div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
-<span className="text-xl">🍅</span>
-</div>
-<div>
-<p className="font-label-md text-label-md text-on-surface">Heirloom Tomatoes</p>
-<p className="font-caption text-caption text-on-surface-variant">4 medium</p>
-</div>
-</div>
-<span className="px-2 py-1 bg-secondary/10 text-secondary rounded-full font-caption text-[10px] font-semibold uppercase tracking-wider">Fresh</span>
-</div>
-{/*  Pantry Item 3  */}
-<div className="flex items-center justify-between p-sm border-b border-outline-variant/30 last:border-0 hover:bg-surface-container-high transition-colors cursor-pointer rounded-xl">
-<div className="flex items-center gap-sm">
-<div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
-<span className="text-xl">🌾</span>
-</div>
-<div>
-<p className="font-label-md text-label-md text-on-surface">Artisan Flour</p>
-<p className="font-caption text-caption text-on-surface-variant">2 kg</p>
-</div>
-</div>
-<span className="px-2 py-1 bg-surface-variant text-on-surface-variant rounded-full font-caption text-[10px] font-semibold uppercase tracking-wider">Staple</span>
-</div>
-{/*  Pantry Item 4  */}
-<div className="flex items-center justify-between p-sm border-b border-outline-variant/30 last:border-0 hover:bg-surface-container-high transition-colors cursor-pointer rounded-xl">
-<div className="flex items-center gap-sm">
-<div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
-<span className="text-xl">🥚</span>
-</div>
-<div>
-<p className="font-label-md text-label-md text-on-surface">Farm Eggs</p>
-<p className="font-caption text-caption text-on-surface-variant">1 dozen</p>
-</div>
-</div>
-<span className="px-2 py-1 bg-surface-variant text-on-surface-variant rounded-full font-caption text-[10px] font-semibold uppercase tracking-wider">Staple</span>
-</div>
-{/*  Add Item  */}
-<div className="flex items-center justify-center p-sm hover:bg-surface-container-high transition-colors cursor-pointer rounded-xl text-primary font-label-md text-label-md gap-2 mt-2">
-<Plus className="w-4 h-4" />
-                            Manually Add Item
-                        </div>
-</div>
-</div>
-</div>
+<PantrySection initialItems={pantryItems} />
 {/*  Right Column: AI Assistant & Integrated Recipes (Occupies 8 cols on XL)  */}
 <div className="xl:col-span-8 flex flex-col h-[600px] xl:h-full mt-lg xl:mt-0">
 <div className="bg-surface-container-lowest shadow-ambient border border-outline-variant/30 flex flex-col flex-1 overflow-hidden rounded-xl">

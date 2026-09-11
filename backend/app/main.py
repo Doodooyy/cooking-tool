@@ -4,11 +4,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.database import client
 from app.routers.users import router as users_router
 from app.routers.preferences import router as preferences_router
-
+from app.routers.pantry import router as pantry_router
 app = FastAPI()
 
 app.include_router(users_router)
 app.include_router(preferences_router)
+app.include_router(pantry_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],

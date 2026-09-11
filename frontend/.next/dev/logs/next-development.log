@@ -1,29 +1,30 @@
-{"timestamp":"00:00:00.679","source":"Server","level":"WARN","message":"⚠ Turbopack's filesystem cache has been deleted because we previously detected an internal error in Turbopack. Builds or page loads may be slower as a result."}
-{"timestamp":"00:00:00.839","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:09.970","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:02:21.124","source":"Server","level":"LOG","message":"✓ Compiled in 185ms"}
-{"timestamp":"00:02:32.413","source":"Server","level":"LOG","message":"✓ Compiled in 35ms"}
-{"timestamp":"00:02:38.407","source":"Server","level":"LOG","message":"✓ Compiled in 80ms"}
-{"timestamp":"00:23:16.298","source":"Server","level":"LOG","message":"✓ Compiled in 146ms"}
-{"timestamp":"00:30:56.267","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"00:30:58.052","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"00:30:58.830","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:31:28.479","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"00:31:28.505","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"16:23:07.073","source":"Server","level":"LOG","message":"✓ Compiled in 959ms"}
-{"timestamp":"16:23:07.446","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"16:23:34.162","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"16:24:43.490","source":"Server","level":"LOG","message":"✓ Compiled in 236ms"}
-{"timestamp":"16:25:19.794","source":"Server","level":"LOG","message":"✓ Compiled in 65ms"}
-{"timestamp":"16:25:24.473","source":"Server","level":"LOG","message":"✓ Compiled in 175ms"}
-{"timestamp":"16:25:27.462","source":"Server","level":"LOG","message":"✓ Compiled in 42ms"}
-{"timestamp":"16:26:04.647","source":"Server","level":"LOG","message":"✓ Compiled in 72ms"}
-{"timestamp":"16:27:59.694","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"16:27:59.729","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"17:07:45.688","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"17:07:55.820","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"17:07:56.526","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"17:07:57.116","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"17:08:00.806","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"17:08:35.424","source":"Server","level":"LOG","message":"{}"}
-{"timestamp":"17:08:35.446","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:00:00.978","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:10.621","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:14.454","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:00:15.664","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:00:48.404","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:00:58.321","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:00:59.980","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:01:02.460","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:01:04.853","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:01:05.563","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:01:06.087","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:01:10.308","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:01:11.024","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:01:15.135","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:01:15.596","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:01:16.927","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:01:17.658","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:01:18.230","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:01:26.218","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:01:26.581","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:02:41.788","source":"Server","level":"WARN","message":"Error: Route \"/api/pantry/[id]\" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis"}
+{"timestamp":"00:09:13.083","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:09:58.138","source":"Server","level":"LOG","message":"✓ Compiled in 373ms"}
+{"timestamp":"00:10:02.699","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:10:52.030","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:10:53.132","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:10:54.987","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:11:23.517","source":"Server","level":"LOG","message":"✓ Compiled in 1236ms"}
+{"timestamp":"00:11:24.080","source":"Server","level":"LOG","message":"{}"}
+{"timestamp":"00:11:54.359","source":"Server","level":"LOG","message":"{}"}
