@@ -14,7 +14,7 @@ bun dev
 
 
 ## FUTURE WORKS
-* everyday activity heatmap / ranking system
+* everyday activity heatmap / ranking system - NEXT
 * 10-day streak - novice | 25-day streak - Adept | etc
 * Upload your pantry with just a click using computer vision.
-* Onboard the user with proper kyc ONCE
+* Onboard the user with proper kyc ONCE - DONE
