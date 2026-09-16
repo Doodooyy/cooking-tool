@@ -1,7 +1,5 @@
 {
   "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
-  "/api/pantry/[id]/route": "app/api/pantry/[id]/route.js",
-  "/api/pantry/route": "app/api/pantry/route.js",
   "/dashboard/page": "app/dashboard/page.js",
   "/page": "app/page.js"
 }
