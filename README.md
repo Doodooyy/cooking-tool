@@ -18,3 +18,4 @@ bun dev
 * 10-day streak - novice | 25-day streak - Adept | etc
 * Upload your pantry with just a click using computer vision.
 * Onboard the user with proper kyc ONCE - DONE
+* UPDATE DATASET NORMALIZE RECIPES AND ADD INGREDIENTS
