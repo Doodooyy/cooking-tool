@@ -6,10 +6,41 @@ from datetime import datetime, timezone
 from bson import ObjectId
 from pymongo import ReturnDocument
 
+import json
 from app.database import pantry_collection, users_collection
 from app.models import PantryCreate, PantryUpdate, PantryResponse
 
 router = APIRouter(prefix="/api/pantry", tags=["pantry"])
+
+_APPROVED_INGREDIENTS: Optional[set] = None
+
+def get_approved_ingredients() -> set:
+    global _APPROVED_INGREDIENTS
+    if _APPROVED_INGREDIENTS is not None:
+        return _APPROVED_INGREDIENTS
+    candidates = [
+        os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../dataset/normalized_unique_ingredients.json")),
+        os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../frontend/data/normalized_unique_ingredients.json")),
+    ]
+    for p in candidates:
+        if os.path.exists(p):
+            try:
+                with open(p, "r", encoding="utf-8") as f:
+                    _APPROVED_INGREDIENTS = set(x.strip().lower() for x in json.load(f))
+                    return _APPROVED_INGREDIENTS
+            except Exception:
+                pass
+    _APPROVED_INGREDIENTS = set()
+    return _APPROVED_INGREDIENTS
+
+def is_valid_ingredient(name: str) -> bool:
+    if not name or not isinstance(name, str):
+        return False
+    approved = get_approved_ingredients()
+    if not approved:
+        return True
+    return name.strip().lower() in approved
+
 
 async def get_current_user_id(
     provider: str,
@@ -57,10 +88,16 @@ async def create_pantry_item(
     item: PantryCreate,
     user_id: str = Depends(get_current_user_id)
 ):
+    if not is_valid_ingredient(item.name):
+        raise HTTPException(
+            status_code=400,
+            detail=f"'{item.name}' is not in the approved ingredients list."
+        )
+
     now = datetime.now(timezone.utc).isoformat()
     new_item = {
         "user_id": user_id,
-        "name": item.name,
+        "name": item.name.strip().lower(),
         "quantity": item.quantity,
         "unit": item.unit,
         "expires_at": item.expires_at,
@@ -82,6 +119,14 @@ async def update_pantry_item(
     if not update_dict:
         raise HTTPException(status_code=400, detail="No valid fields provided for update")
         
+    if "name" in update_dict:
+        if not is_valid_ingredient(update_dict["name"]):
+            raise HTTPException(
+                status_code=400,
+                detail=f"'{update_dict['name']}' is not in the approved ingredients list."
+            )
+        update_dict["name"] = update_dict["name"].strip().lower()
+
     update_dict["updated_at"] = datetime.now(timezone.utc).isoformat()
     
     try:

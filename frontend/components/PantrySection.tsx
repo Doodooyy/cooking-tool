@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Plus, Camera, Trash2, Edit2, Save, X, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import IngredientCombobox from "./IngredientCombobox";
 
 export interface PantryItem {
     id: string;
@@ -33,6 +34,7 @@ export default function PantrySection({ initialItems }: { initialItems: PantryIt
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingId, setEditingId] = useState<string | null>(null);
     const [loadingId, setLoadingId] = useState<string | null>(null);
+    const [isIngredientValid, setIsIngredientValid] = useState<boolean>(false);
 
     const [formData, setFormData] = useState({
         name: "",
@@ -43,6 +45,7 @@ export default function PantrySection({ initialItems }: { initialItems: PantryIt
 
     const openAddModal = () => {
         setFormData({ name: "", quantity: "1", unit: "piece(s)", expires_at: "" });
+        setIsIngredientValid(false);
         setEditingId(null);
         setIsModalOpen(true);
     };
@@ -54,6 +57,7 @@ export default function PantrySection({ initialItems }: { initialItems: PantryIt
             unit: item.unit,
             expires_at: item.expires_at || ""
         });
+        setIsIngredientValid(true);
         setEditingId(item.id);
         setIsModalOpen(true);
     };
@@ -61,10 +65,17 @@ export default function PantrySection({ initialItems }: { initialItems: PantryIt
     const closeModal = () => {
         setIsModalOpen(false);
         setEditingId(null);
+        setIsIngredientValid(false);
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (!isIngredientValid) {
+            alert("Please select a verified ingredient from the list.");
+            return;
+        }
+
         setLoadingId("submit");
 
         try {
@@ -75,7 +86,7 @@ export default function PantrySection({ initialItems }: { initialItems: PantryIt
                 method,
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    name: formData.name,
+                    name: formData.name.trim().toLowerCase(),
                     quantity: parseFloat(formData.quantity),
                     unit: formData.unit,
                     expires_at: formData.expires_at || null
@@ -91,7 +102,8 @@ export default function PantrySection({ initialItems }: { initialItems: PantryIt
                 closeModal();
                 router.refresh();
             } else {
-                alert("Failed to save item. Please try again.");
+                const errData = await res.json().catch(() => ({}));
+                alert(errData.error || "Failed to save item. Please try again.");
             }
         } finally {
             setLoadingId(null);
@@ -176,13 +188,16 @@ export default function PantrySection({ initialItems }: { initialItems: PantryIt
 
                         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                             <div>
-                                <label className="block font-label-md text-on-surface-variant mb-2">Ingredient Name</label>
-                                <input
-                                    required
-                                    placeholder="e.g. Heirloom Tomatoes"
+                                <label className="block font-label-md text-on-surface-variant mb-2 flex items-center justify-between">
+                                    <span>Ingredient Name</span>
+                                    <span className="text-xs text-on-surface-variant/70 font-normal">
+                                        Must be selected from list
+                                    </span>
+                                </label>
+                                <IngredientCombobox
                                     value={formData.name}
-                                    onChange={e => setFormData({ ...formData, name: e.target.value })}
-                                    className="w-full bg-surface-container-highest border border-outline-variant/50 focus:border-primary focus:ring-primary py-3 px-4 rounded-xl text-on-surface placeholder-on-surface-variant/70"
+                                    onChange={val => setFormData({ ...formData, name: val })}
+                                    onValidityChange={valid => setIsIngredientValid(valid)}
                                     autoFocus
                                 />
                             </div>
@@ -230,7 +245,12 @@ export default function PantrySection({ initialItems }: { initialItems: PantryIt
                                 <button type="button" onClick={closeModal} className="px-5 py-3 font-label-md text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-colors">
                                     Cancel
                                 </button>
-                                <button type="submit" disabled={loadingId === "submit"} className="bg-primary text-on-primary px-6 py-3 rounded-xl font-label-md flex items-center gap-2 hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm disabled:opacity-70">
+                                <button
+                                    type="submit"
+                                    disabled={loadingId === "submit" || !isIngredientValid}
+                                    title={!isIngredientValid ? "You must choose an approved ingredient from the list" : undefined}
+                                    className="bg-primary text-on-primary px-6 py-3 rounded-xl font-label-md flex items-center gap-2 hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                                >
                                     {loadingId === "submit" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                                     {editingId ? "Save Changes" : "Add Ingredient"}
                                 </button>

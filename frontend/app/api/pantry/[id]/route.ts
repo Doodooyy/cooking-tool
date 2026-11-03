@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
+import { isValidIngredient } from "@/lib/ingredients";
 
 const getBackendContext = async () => {
     const session = await auth();
@@ -24,6 +25,13 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     const { id } = await params;
     try {
         const body = await req.json();
+
+        if (body.name !== undefined && (typeof body.name !== "string" || !isValidIngredient(body.name))) {
+            return NextResponse.json(
+                { error: `"${body.name || ""}" is not a recognized ingredient. You can only add ingredients from the approved ingredients list.` },
+                { status: 400 }
+            );
+        }
         const res = await fetch(
             `${ctx.backendUrl}/api/pantry/${id}?provider=${ctx.provider}&provider_account_id=${ctx.providerAccountId}`, 
             {
